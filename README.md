@@ -168,7 +168,8 @@ plugin.json                        Agent Plugins manifest (Cursor, VS Code, Copi
 mcp.json                           Agent Plugins MCP config (the URL; sign-in is OAuth)
 .claude-plugin/plugin.json         Claude Code plugin manifest
 .claude-plugin/marketplace.json    lets this repo act as its own Claude Code marketplace
-.mcp.json                          Claude Code MCP server config
+.mcp.json                          Claude Code and Cursor MCP server config
+.cursor-plugin/plugin.json         Cursor plugin manifest (skill + MCP server)
 skills/screenbrowser/SKILL.md      the skill
 skills/screenbrowser/references/   guide syntax reference, worked example
 examples/chatamatic/               a real auth guide + main guide pair

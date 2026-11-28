@@ -1,0 +1,38 @@
+{
+  "name": "screenbrowser",
+  "displayName": "Screen Browser",
+  "version": "1.3.26",
+  "minClientVersions": {
+    "cursor": "3.13.0"
+  },
+  "description": "Record narrated demo, tutorial and promo videos of your web app. The agent writes the script from your code or the app's address; Screen Browser records it in a real browser and returns the video.",
+  "author": {
+    "name": "Screen Browser",
+    "email": "support@screenbrowser.com"
+  },
+  "homepage": "https://screenbrowser.com/docs/agents/",
+  "repository": "https://github.com/screenbrowser/skill",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "keywords": [
+    "video",
+    "screen recording",
+    "demo video",
+    "product demo",
+    "tutorial",
+    "walkthrough",
+    "promo video",
+    "onboarding",
+    "voiceover",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "video",
+    "demo",
+    "tutorial",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
