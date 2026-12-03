@@ -22,11 +22,11 @@ If the `screenbrowser` MCP tools are not available in the session, stop and ask 
 the plugin or register the server; if they are present but every call is refused, ask them to run
 `/mcp` and authenticate.
 
-Connecting needs a Screen Browser account with a confirmed email address. The first 100 new accounts
-get 10 free minutes of video with no card (valid 30 days, with a small Screen Browser
-logo on the video): https://rec.screenbrowser.com/register/free. Once that is full, the link says so and offers the
-7-day trial for $3.99 on monthly Starter or Pro instead (https://screenbrowser.com/pricing/). Don't
-call Screen Browser itself free: the free minutes are for the first 100 accounts only, not a free plan.
+Connecting needs a Screen Browser account with a confirmed email address. A new account starts on the
+Free plan: 10 minutes of video once, with no card (valid 30 days, a Standard voice at 1080p, a small
+Screen Browser logo on the video, one project): https://rec.screenbrowser.com/register/free. Paid plans
+start at $15 a month, credit packs can be added on any plan, and monthly plans start with a 7-day trial for $3.99
+(https://screenbrowser.com/pricing/).
 
 ## Two ways in
 
@@ -47,7 +47,7 @@ its captions are short, upbeat selling lines.
 ## Workflow
 
 1. **Check credits.** `get_credits`. A one-minute video costs about 15 credits with the default Studio voice, 10 with a
-   Standard voice; a run charges nothing unless it completes.
+   Standard voice (the Free plan always uses a Standard voice); a run charges nothing unless it completes.
 2. **Find or create the project.** `list_projects`; if the app is not there, gather from the user:
    the app's address (staging or production), a **demo user** if the pages to show sit behind a
    sign-in (email and password only: no OAuth, no 2FA, no captcha, no new-device email), and whose app it is: that
@@ -180,7 +180,7 @@ viewer, a game) needs **3D recording**, or its motion may not look smooth in the
 
 - **Turn it on for the project:** pass `three_d: true` to `create_project` or `update_project`. It
   stays on for every video of that project. Leave it off for ordinary apps.
-- **Tell the user first:** it adds 10 credits per minute of video, and these recordings take a few
+- **Tell the user first:** it adds 15 credits per minute of video, and these recordings take a few
   minutes longer to start.
 - **Not sure?** Record without it. When the app's 3D graphics were too much for an ordinary
   recording, `get_run` returns a warning with code `three_d`: tell the user what it costs, turn it on
@@ -215,7 +215,7 @@ the screen at once; a zoom on a card with a ring on the same card is the excepti
 caption on every action; no tooltip or annotation on top of the thing the next step types into;
 zoom factors 1.4–1.6 on desktop and 1.4 or below on a phone. Effects depend on the plan: every plan
 has captions, toasts, highlights, dim, annotations, chapters, step numbers, scroll, cursor, blur and zoom;
-arrows, tooltips, headlines, fades, freeze, speed and confetti need Pro or above. An effect
+arrows, tooltips, headlines, fades, freeze, speed and confetti need a paid plan. An effect
 outside the plan is skipped at recording time (the step still runs); `validate_guide` warns about it.
 
 ## Review the take before handing it over
@@ -238,7 +238,7 @@ name when there is none, so write it the way a viewer would title the video ("In
 
 - When the project has an opening, do not add a `[HEADLINE]` on the first line: the opening already
   shows the title.
-- `update_project` sets the project's own choice (Pro and above): `bookends_mode: "custom"`,
+- `update_project` sets the project's own choice (paid plans): `bookends_mode: "custom"`,
   `opening_style` (`clean`, `bold`, `minimal`, `product`, `none`), `ending_style` (`clean`, `bold`,
   `minimal`, `none`), `opening_seconds` / `ending_seconds` (3–10), `cta_text`, `fade`, and
   `narrate_title` to have the narrator speak over the opening (off by default), with `title_line`

@@ -1,7 +1,7 @@
 {
   "name": "screenbrowser",
   "displayName": "Screen Browser",
-  "version": "1.3.26",
+  "version": "1.3.27",
   "minClientVersions": {
     "cursor": "3.13.0"
   },

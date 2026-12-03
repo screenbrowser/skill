@@ -157,9 +157,10 @@ and for how long, is in the [privacy policy](https://screenbrowser.com/legal/pri
 
 ## What it costs
 
-Plans start at $49 a month, sized in minutes of finished video. Checking a guide before recording
-is free, and a run that fails is not charged. Videos are capped at five minutes. There is no free
-plan, but the first 100 accounts get 10 free minutes with no card. Current prices are on the [pricing page](https://screenbrowser.com/pricing/).
+A new account starts free with 10 minutes of video and no card. Plans start at $15 a month, sized
+in minutes of finished video, and credit packs can be added on any plan. Checking a guide before
+recording is free, and a run that fails is not charged. Videos are capped at five minutes. Current
+prices are on the [pricing page](https://screenbrowser.com/pricing/).
 
 ## Layout
 

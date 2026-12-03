@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.27 — 2026-12-03
+
+- New plans: every new account starts on Free (10 minutes once, one project), packs can be added on any plan, and 3D recording costs 15 credits a minute.
+
 ## 1.3.26 — 2026-11-26
 
 - A site behind the browser's own password box (common on staging sites) records with `SITE_USERNAME` and `SITE_PASSWORD` saved as project variables, with or without a sign-in; without them the run stops at once and says so.
