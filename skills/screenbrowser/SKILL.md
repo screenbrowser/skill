@@ -218,6 +218,17 @@ has captions, toasts, highlights, dim, annotations, chapters, step numbers, scro
 arrows, tooltips, headlines, fades, freeze, speed and confetti need a paid plan. An effect
 outside the plan is skipped at recording time (the step still runs); `validate_guide` warns about it.
 
+## The first run walks the guide through first
+
+The first recording of a new guide walks through its steps in the app before anything is recorded. A line
+that does not match the page (another name, a closed menu, a card in the way, an option that must be
+selected) is corrected there, and the video is recorded from the corrected guide. `get_run` then returns
+`repairs`: the lines that changed and the corrected guide, saved as the guide's next version. Update your
+own copy from it and keep editing from that version. A line that could not be corrected fails the run
+before any narration is made; the error names the line and lists the buttons, links and fields the page
+offers, so correct the line from that list. The guide's actions run once in the walk-through and again in
+the recording: when a step creates or deletes something, write the guide so that it works twice.
+
 ## Review the take before handing it over
 
 Look at the video the way the user will: play it, or read frames at the moment of every effect the guide
