@@ -186,7 +186,9 @@ viewer, a game) needs **3D recording**, or its motion may not look smooth in the
   recording, `get_run` returns a warning with code `three_d`: tell the user what it costs, turn it on
   and record again.
 
-The guide itself is written the same way as for any other app.
+The guide itself is written the same way as for any other app. To turn a model or pan a map, drag:
+choose the viewer's tool first if it has one (`Click "Orbit"`), then `Drag 300 pixels right`. A click on
+a tool alone does not move the view.
 
 ## Effects (optional)
 
@@ -227,7 +229,10 @@ selected) is corrected there, and the video is recorded from the corrected guide
 own copy from it and keep editing from that version. A line that could not be corrected fails the run
 before any narration is made; the error names the line and lists the buttons, links and fields the page
 offers, so correct the line from that list. The guide's actions run once in the walk-through and again in
-the recording: when a step creates or deletes something, write the guide so that it works twice.
+the recording: when a step creates or deletes something, write the guide so that it works twice. When
+that is not possible (a request that can be sent once, an invitation that is used up), turn the
+walk-through off for the project with `update_project` (`walk_first: false`); the guide is then recorded
+as written, without corrections.
 
 ## Review the take before handing it over
 

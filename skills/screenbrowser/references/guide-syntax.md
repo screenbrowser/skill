@@ -33,7 +33,10 @@ so use a selector or text that exists only for signed-in users.
 | `Select "Monthly" in selector select#interval` | choose an option in a `<select>` |
 | `Hover selector .menu-trigger` | reveal hover menus / tooltips |
 | `Scroll down 400 pixels` | scroll the page |
+| `Drag 300 pixels right` | hold the pointer down in the middle of the page and move it: turns a 3D model, pans a map (left, right, up or down) |
+| `Drag "Card A" 250 pixels down` | the same, starting on that element: a slider handle, a card, a list row |
 | `Wait for selector .toast-success` | wait until an element is visible (preferred over fixed waits) |
+| `Wait until "Loading" is gone` | wait until those words leave the page, at most 30 seconds; the video goes on either way |
 | `Wait 1 second` | fixed wait (use sparingly) |
 | `Confirm text "Campaign created" is visible` | assert visible text; fails the run early if missing |
 | `Confirm the URL contains "/campaigns"` | assert the address bar |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.29 — 2026-12-05
+
+- New guide step: `Drag 300 pixels right` turns a 3D model or pans a map, and `Drag "Card A" 250 pixels down` starts on an element.
+- `Wait until "Loading" is gone` waits for words to leave the page.
+- A project whose steps can only run once: `update_project` with `walk_first: false` records the guide as written.
+
 ## 1.3.28 — 2026-12-04
 
 - The first recording of a new guide walks through its steps in your app first: lines that do not match the page are corrected (`get_run` returns them as `repairs`, with the corrected guide), and a line that cannot be corrected fails with the buttons, links and fields the page offers.
