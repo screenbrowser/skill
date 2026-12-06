@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.30 — 2026-12-06
+
+- In Claude on the web or desktop, Claude says in two lines how to finish connecting Screen Browser.
+
 ## 1.3.29 — 2026-12-05
 
 - New guide step: `Drag 300 pixels right` turns a 3D model or pans a map, and `Drag "Card A" 250 pixels down` starts on an element.
