@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.31 — 2026-12-06
+
+- The connect hint points to the Connect button on the card in the chat.
+
 ## 1.3.30 — 2026-12-06
 
 - In Claude on the web or desktop, Claude says in two lines how to finish connecting Screen Browser.

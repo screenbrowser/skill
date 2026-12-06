@@ -24,10 +24,9 @@ the plugin or register the server; if they are present but every call is refused
 
 **In Claude on the web or desktop** (claude.ai, Cowork): if the plugin is added but the `screenbrowser`
 tools are not in this conversation yet, the person still has to connect it. Say only this, in two
-short lines, and stop: "One step first: click **Manage** on the Screen Browser card above (or
-**Plugins** in the left sidebar → Screen Browser), then **Connect**, and sign in or create a free
-account. Claude may show its plugin page afterwards: come back to this chat and say **done**." Do
-not list features or ask for the app's details until the tools are there.
+short lines, and stop: "One step first: click **Connect** (or **Manage**) on the Screen Browser card
+above and sign in or create a free account. Then come back to this chat and say **done**." Do not
+list features or ask for the app's details until the tools are there.
 
 Connecting needs a Screen Browser account with a confirmed email address. A new account starts on the
 Free plan: 10 minutes of video once, with no card (valid 30 days, a Standard voice at 1080p, a small
