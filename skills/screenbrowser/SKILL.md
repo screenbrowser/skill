@@ -90,10 +90,11 @@ its captions are short, upbeat selling lines.
    should hear about (same section).
 5. **Validate.** `validate_guide` (kind `auth`, then `main`, with `project_id`) and fix every problem
    until `passed` is true. The check is free and instant: it reads the guide (directives, variables,
-   secrets typed literally, the "Go to" start, length and cost) without opening the app, so a label
-   the page does not show still only appears on the first run. Run it after every edit, not only the
-   first time. Show both guides to the user before
-   uploading.
+   secrets typed literally, the "Go to" start, length and cost). Once the auth guide is saved, the
+   answer for a main guide also carries `app_pages`: the names the signed-in app shows on its first
+   page and the pages its menu opens. The first call starts reading them; validate again about a
+   minute later and use those names, spelled exactly, for clicks and Confirm lines. Run it after every
+   edit, not only the first time. Show both guides to the user before uploading.
 6. **Upload and run.** `put_guide` auth, `put_guide` main (give it a `name`, and a `video_title` when
    the opening should say something other than the name), `start_run` (with
    `device`, `frame`, `backdrop` for a phone or tablet version), then `get_run`
@@ -151,9 +152,12 @@ small. If a step creates data, name it so reruns do not collide, or delete it at
   record's id (`button-edit-3f2a91c4-…`) works only if that exact record exists on the site being
   recorded; data seeded in a local database usually does not. Write `Click "Edit" next to "Spring
   promo"`, or check the id on that site first. `validate_guide` warns about these.
-- **Use what you have.** With the source code, read the templates for the real labels and names.
-  With a browser tool, open the dev server and look at the page. With neither, write plain prose and
-  let the run learn.
+- **Use the names the app shows.** Once the auth guide is saved, `validate_guide` for a main guide
+  with `project_id` returns `app_pages`: the names the signed-in app shows on its first page and on
+  the pages its menu opens, read in a real browser with the demo account's own data (the first call
+  starts reading, so validate again about a minute later). Use them, spelled exactly, for clicks and
+  Confirm lines. For the rest, read the templates when you have the source code, look at the page
+  when you have a browser tool, and otherwise write plain prose and let the run learn.
 - **Wait for the app, not the clock**: "Wait for the Saved message" beats "Wait 2 seconds".
 - Anything hidden behind hover or below the fold needs a "Hover …" or "Scroll down" step first.
 - **First-visit dialogs, cookie banners, "you are already signed in" interstitials:** write them as

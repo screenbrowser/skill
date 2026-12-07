@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.32 — 2026-12-07
+
+- `validate_guide` lists the names your signed-in app shows on its pages (`app_pages`), so steps use them instead of guesses.
+
 ## 1.3.31 — 2026-12-06
 
 - The connect hint points to the Connect button on the card in the chat.
