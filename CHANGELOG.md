@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.33 — 2026-12-08
+
+- The privacy section names every time the demo account signs in, including when `validate_guide` reads your app's page names.
+
 ## 1.3.32 — 2026-12-07
 
 - `validate_guide` lists the names your signed-in app shows on its pages (`app_pages`), so steps use them instead of guesses.

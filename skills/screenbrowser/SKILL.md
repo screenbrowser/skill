@@ -92,8 +92,10 @@ its captions are short, upbeat selling lines.
    until `passed` is true. The check is free and instant: it reads the guide (directives, variables,
    secrets typed literally, the "Go to" start, length and cost). Once the auth guide is saved, the
    answer for a main guide also carries `app_pages`: the names the signed-in app shows on its first
-   page and the pages its menu opens. The first call starts reading them; validate again about a
-   minute later and use those names, spelled exactly, for clicks and Confirm lines. Run it after every
+   page and the pages its menu opens. To read them Screen Browser signs in with the project's demo
+   account and opens those pages (never sign-out, delete, payment or download entries; nothing is
+   recorded). The first call starts reading them; validate again about a minute later and use those
+   names, spelled exactly, for clicks and Confirm lines. Run it after every
    edit, not only the first time. Show both guides to the user before uploading.
 6. **Upload and run.** `put_guide` auth, `put_guide` main (give it a `name`, and a `video_title` when
    the opening should say something other than the name), `start_run` (with
