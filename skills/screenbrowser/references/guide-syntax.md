@@ -30,6 +30,8 @@ so use a selector or text that exists only for signed-in users.
 | `Type {USERNAME} into selector input[name="email"]` | type a variable (auth guide) |
 | `Type "Spring promo" into selector #name` | type a literal |
 | `Press Enter` | press a key (Enter, Tab, Escape, …) |
+| `In cell B12, type "Total"` | spreadsheets (Google Sheets, Excel for the web): go to the cell through the cell-address box and type there. `Go to cell B12` only selects it; `'Budget'!B12` is a cell on another sheet. Cells can't be clicked by their text. Typing needs a sheet anyone with the link may edit, and it changes that sheet |
+| `Confirm cell B12 shows "Total"` | spreadsheets: check what a cell holds (its text, number or formula), the way to confirm a value. `Confirm text` can't see cell text, only tab names and the title. Google Sheets menus are in English unless the address asks for another language (`&hl=es`) |
 | `Select "Monthly" in selector select#interval` | choose an option in a `<select>` |
 | `Hover selector .menu-trigger` | reveal hover menus / tooltips |
 | `Scroll down 400 pixels` | scroll the page |
@@ -107,7 +109,7 @@ close with a `[TOAST]` or `[CAPTION]` that confirms the result, then `[CLEAR_OVE
 - For an app with a sign-in, a **demo user** that signs in with email + password: no OAuth, no 2FA, no captcha, no "new device"
   emails. Seed it with realistic data so the walkthrough has something to show.
 - Pages open only on the app's site, the hosts named in the guides and the project's `allow_hosts`:
-  list there other sites the recording opens as pages, such as a sign-in on a separate domain; what the app's pages load in the background (its API, a CDN, fonts, embeds) needs no list.
+  list there other sites the recording opens as pages, such as a sign-in on a separate domain; what the app's pages load in the background (its API, a CDN, embeds) needs no list.
 - The flow must be repeatable: if a step creates something (a campaign named "Spring promo"), either
   delete it afterwards in the guide or make the name unique per run.
 

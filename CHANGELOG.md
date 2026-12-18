@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.34 — 2026-12-18
+
+- Maintenance release.
+
 ## 1.3.33 — 2026-12-08
 
 - The privacy section names every time the demo account signs in, including when `validate_guide` reads your app's page names.

@@ -72,7 +72,7 @@ its captions are short, upbeat selling lines.
    a login gate — `login_success_url_contains` when the post-login redirect in the code goes to a
    distinct path such as `/dashboard`, otherwise `login_success_text` (words only a signed-in user
    sees) — and, only if a step opens a page on another site (a sign-in on a separate domain), `allow_hosts`;
-   the app's API, CDN and fonts need no list.
+   the app's API and CDN need no list.
    Credentials go in `variables`, never in guides; a user who keeps them out of chat sets them on
    `project_url`, and `start_run` refuses until every `{VARIABLE}` has a value. Narration defaults to English in the language's default
    voice; when the user wants another language or a particular voice, `list_voices` (optionally with a
