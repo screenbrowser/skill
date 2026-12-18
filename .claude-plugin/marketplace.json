@@ -1,10 +1,8 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "screenbrowser",
   "description": "Videos of your web app, with AI voiceover.",
   "owner": {
-    "name": "Screen Browser",
-    "url": "https://screenbrowser.com"
+    "name": "Screen Browser"
   },
   "plugins": [
     {
@@ -13,8 +11,24 @@
       "description": "Record demo, tutorial and promo videos of your web app, with AI voiceover. Give your AI the app's address, or let it read your code: it writes the script, Screen Browser records the video and hands it back.",
       "source": "./",
       "category": "productivity",
-      "keywords": ["video", "screen recording", "demo video", "product demo", "tutorial", "walkthrough", "promo video", "onboarding", "voiceover", "mcp"],
-      "tags": ["video", "screen recording", "developer-tools", "marketing"]
+      "keywords": [
+        "video",
+        "screen recording",
+        "demo video",
+        "product demo",
+        "tutorial",
+        "walkthrough",
+        "promo video",
+        "onboarding",
+        "voiceover",
+        "mcp"
+      ],
+      "tags": [
+        "video",
+        "screen recording",
+        "developer-tools",
+        "marketing"
+      ]
     }
   ]
 }

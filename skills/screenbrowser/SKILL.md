@@ -13,14 +13,13 @@ step against the live page and remembers what it learned for the next run.
 ## Setup (once per machine)
 
 The MCP server is part of the Screen Browser app and signs the user in with OAuth: installing this
-plugin, or `claude mcp add --transport http screenbrowser https://mcp.screenbrowser.com`, is enough —
-the first tool call opens the browser for sign-in and consent. If the agent cannot open a browser,
-an API key from **Settings → API keys** goes on the same command as
-`--header "Authorization: Bearer sb_live_…"`.
+plugin is enough — the first tool call opens the browser for sign-in and consent. If the agent cannot
+open a browser, the user can create an API key under **Settings → API keys** in the app; the
+**For coding agents** page of the Screen Browser docs shows how each client uses it.
 
 If the `screenbrowser` MCP tools are not available in the session, stop and ask the user to install
-the plugin or register the server; if they are present but every call is refused, ask them to run
-`/mcp` and authenticate.
+the plugin or connect the server; if they are present but every call is refused, ask them to sign in
+to Screen Browser again from their client's connection settings.
 
 **In Claude on the web or desktop** (claude.ai, Cowork): if the plugin is added but the `screenbrowser`
 tools are not in this conversation yet, the person still has to connect it. Say only this, in two
@@ -30,9 +29,9 @@ list features or ask for the app's details until the tools are there.
 
 Connecting needs a Screen Browser account with a confirmed email address. A new account starts on the
 Free plan: 10 minutes of video once, with no card (valid 30 days, a Standard voice at 1080p, a small
-Screen Browser logo on the video, one project): https://rec.screenbrowser.com/register/free. Paid plans
+Screen Browser logo on the video, one project); sign-up is on the Screen Browser website. Paid plans
 start at $15 a month, credit packs can be added on any plan, and monthly plans start with a 7-day trial for $3.99
-(https://screenbrowser.com/pricing/).
+(see the pricing page on the Screen Browser website).
 
 ## Two ways in
 
@@ -64,8 +63,8 @@ its captions are short, upbeat selling lines.
    asking. Never assume it for a site that looks like someone else's. **No sign-in?** If the pages to
    show open without signing in, skip the demo user: save an empty auth guide (the recording opens the
    project's address and starts there) and set `login_success_text` to words the page always shows. **If the app only runs on
-   the user's computer**, `localhost` cannot be recorded: start the app and a tunnel in the background
-   (`ngrok http <port>`, or `cloudflared tunnel --url http://localhost:<port>` with no account) and use
+   the user's computer**, the local address cannot be recorded: start the app and a tunnel in the background
+   (ngrok, or a Cloudflare quick tunnel with no account) and use
    the tunnel's https address as the target URL and in the guides' `Go to` lines. Screen Browser skips
    ngrok's free-plan warning page, so the guides need no extra step. Keep the app and the tunnel running
    until the run ends, and record one video at a time. Then `create_project` with
@@ -73,7 +72,7 @@ its captions are short, upbeat selling lines.
    distinct path such as `/dashboard`, otherwise `login_success_text` (words only a signed-in user
    sees) — and, only if a step opens a page on another site (a sign-in on a separate domain), `allow_hosts`;
    the app's API and CDN need no list.
-   Credentials go in `variables`, never in guides; a user who keeps them out of chat sets them on
+   Sign-in details go in `variables`, never in guides; a user who keeps them out of chat sets them on
    `project_url`, and `start_run` refuses until every `{VARIABLE}` has a value. Narration defaults to English in the language's default
    voice; when the user wants another language or a particular voice, `list_voices` (optionally with a
    `language`) shows the ids, tiers and credits per minute, and `create_project` / `update_project` take
@@ -103,7 +102,7 @@ its captions are short, upbeat selling lines.
    every 15–30 seconds until `is_terminal`. Most runs take 2–6 minutes, a long guide up to 15, so keep polling; do not start a second run of the
    same project while one is in progress.
    If a run fails with `error.code` `login_failed` ("Sign-in didn't go through"), check the demo
-   credentials first; if they are right, the login gate was wrong: fix it with `update_project` and
+   sign-in details first; if they are right, the login gate was wrong: fix it with `update_project` and
    start again. On a page without a sign-in the same check fails as `page_check_failed` ("The page
    didn't show what we expected"): check the address, and set `login_success_text` to words the page
    always shows.
@@ -116,9 +115,9 @@ its captions are short, upbeat selling lines.
    causes: the login gate never appeared, a page on another site missing from `allow_hosts`, the demo user hit a
    captcha, a step that names something the page does not show.
 
-The guide syntax and the examples are in `references/guide-syntax.md` and `references/example-guides.md`.
+The guide syntax and the examples are in [references/guide-syntax.md](references/guide-syntax.md) and [references/example-guides.md](references/example-guides.md).
 
-<!-- GENERATED WRITING GUIDES START — DO NOT EDIT. Change web/resources/mcp/writing-guides.md and run scripts/docs/sync-skill.php. -->
+<!-- GENERATED WRITING GUIDES START — DO NOT EDIT -->
 
 ## Writing the two guides
 
@@ -286,8 +285,8 @@ means call it and print the link. Once the user says they have paid, `get_credit
 ## When a run fails on our side
 
 `get_run` marks such failures with `error.failure_report.available: true` (the page never loaded, the login
-gate never appeared with correct credentials, a step timed out on an element that was there, a crash).
+gate never appeared with the correct sign-in details, a step timed out on an element that was there, a crash).
 Then, and only then, **ask the user** whether to send Screen Browser the evidence — it shares their app's
-screenshot, page structure and logs, never credentials — and call `report_run_failure` with the run id and
+screenshot, page structure and logs, never sign-in details — and call `report_run_failure` with the run id and
 their note. Nothing is retried and the guide is not changed; Screen Browser replies on the run. If the
 failure is in the guide (a button that does not exist, a wrong label), fix the guide instead.
