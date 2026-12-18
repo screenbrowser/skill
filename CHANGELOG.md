@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.36 — 2026-12-18
+
+- Maintenance release.
+
 ## 1.3.35 — 2026-12-18
 
 - Maintenance release.
